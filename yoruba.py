@@ -1,1 +1,57 @@
-dictionary = {\n    'hello': 'Pẹlẹ o',\n    'good morning': 'E kaaro',\n    'water': 'Omi',\n    'food': 'Ounjẹ',\n    'house': 'Ile',\n    'school': 'Ile-iwe',\n    'book': 'Iwe',\n    'friend': 'Ọrẹ',\n    'family': 'Ẹbí',\n    'mother': 'Ìyá',\n    'father': 'Bàbá',\n    'child': 'Ọmọ',\n    'love': 'Ìfẹ́',\n    'peace': 'Àlàáfíà',\n    'thank you': 'Ẹ ṣé',\n    'come': 'Wá',\n    'go': 'Lọ',\n    'eat': 'Jẹ',\n    'drink': 'Mu',\n    'god': 'Ọlọ́run',\n}\n
+from tkinter import Entry, Label, Tk, Button, StringVar
+
+
+window = Tk()
+window.title("yoruba_language")
+window.geometry("500x250")
+
+entry = Entry(window)
+entry.pack()
+
+
+result = StringVar()
+result_label = Label(window, textvariable=result)
+result_label.pack()
+
+
+yoruba_language = {
+    "hello": "Bawo",
+    "thank you": "E se",
+    "please": "Jowo",
+    "yes": "Beeni",
+    "no": "Rara",
+    "water": "Omi",
+    "food": "Ounje",
+    "head": "Ori",
+    "house": "Ile",
+    "sibling": "Omo iya",
+    "friend": "Ore",
+    "child": "Omo",
+    "sky": "Orun",
+    "world": "Aye",
+    "sun": "Oorun",
+    "peace": "Alafia",
+    "mother": "Iya",
+    "father": "Baba",
+    "hand": "Owo",
+    "love": "Ife"
+}
+
+
+def search_word(word):
+    word = word.lower().strip()
+
+    if word in yoruba_language:
+        result.set(yoruba_language[word])
+    else:
+        result.set("Sorry, word not available")
+
+
+Button(
+    window,
+    text="translate",
+    command=lambda: search_word(entry.get())
+).pack()
+
+
+window.mainloop()
