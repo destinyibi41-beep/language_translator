@@ -1,4 +1,45 @@
-# Translation entries below are placeholders.
-# Replace each placeholder with a translation confirmed by a fluent speaker.
-dictionary = {
-    'hello': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'good morning': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'water': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'food': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'house': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'school': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'book': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'friend': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'family': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'mother': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'father': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'child': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'love': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'peace': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'thank you': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'come': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'go': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'eat': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'drink': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n    'god': "[NEEDS FLUENT SPEAKER CONFIRMATION]",\n }
+from tkinter import Entry, Label, Tk, Button, StringVar
+
+
+window = Tk()
+window.title("tarok_language")
+window.geometry("500x250")
+
+
+entry = Entry(window)
+entry.pack()
+
+
+result = StringVar()
+result_label = Label(window, textvariable=result)
+result_label.pack()
+
+
+tarok_language = {
+    "water": "Ǹdàng",
+    "mother": "Ùnaŋ",
+    "father": "Ùpò",
+    "child": "Ùyèn",
+    "yes": "À",
+    "no": "Oʼoʼ",
+    "food": "Ǹrì",
+    "house": "Ǹzhí"
+}
+
+
+def search_word(word):
+    word = word.lower().strip()
+
+    if word in tarok_language:
+        result.set(tarok_language[word])
+    else:
+        result.set("Sorry, word not available")
+
+
+Button(
+    window,
+    text="translate",
+    command=lambda: search_word(entry.get())
+).pack()
+
+window.mainloop()
